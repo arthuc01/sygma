@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SyGMa"
+dynamic = ["version"]
+description = "Systematic Generation of potential MetAbolites"
+readme = "README.rst"
+requires-python = ">=3.9"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Lars Ridder", email = "lars.ridder@esciencecenter.nl" }]
+dependencies = ["rdkit"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Environment :: Console",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/ridderl/sygma"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+sygma = "sygma.script:main"
+
+[tool.setuptools]
+packages = { find = { include = ["sygma*"] } }
+
+[tool.setuptools.package-data]
+sygma = ["rules/*.txt"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sygma.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

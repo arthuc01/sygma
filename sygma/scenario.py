@@ -1,4 +1,5 @@
 from rdkit.Chem import AllChem
+from sygma.standardize import clean_parent
 from sygma.tree import Tree
 import logging
 logger = logging.getLogger('sygma')
@@ -28,13 +29,18 @@ class Scenario(object):
             step.append(read_reaction_rules(name))
         self.scenario = scenario
 
-    def run(self, parentmol):
+    def run(self, parentmol, standardize=True):
         """
         :param parentmol:
             An RDKit molecule
+        :param standardize:
+            Boolean to remove salts and other minor fragments from the parent molecule and neutralise it
+            before predicting metabolites, see :func:`sygma.standardize.clean_parent`
         :return:
             A sygma.Tree object
         """
+        if standardize:
+            parentmol = clean_parent(parentmol)
         if parentmol.GetNumConformers() == 0:
             # make sure the parentmolecule has coordinates
             AllChem.Compute2DCoords(parentmol)

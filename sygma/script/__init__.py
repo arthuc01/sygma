@@ -4,9 +4,7 @@ import argparse
 import sygma
 import sys
 from rdkit import Chem, RDLogger
-RDLogger.logger().setLevel(RDLogger.ERROR)
 import logging
-logging.basicConfig()
 logger = logging.getLogger('sygma')
 
 def run_sygma(args, file=sys.stdout):
@@ -38,6 +36,10 @@ def get_sygma_parser():
 
 def main():
     """Entry point for magma script"""
+
+    # Configure logging here, not at import time, so importing sygma does not change the logging of other programs
+    logging.basicConfig()
+    RDLogger.logger().setLevel(RDLogger.ERROR)
 
     # Parse arguments and run subcommand
     ap = get_sygma_parser()
